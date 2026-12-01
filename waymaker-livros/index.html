@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=202612011000">
+<link rel="stylesheet" href="css/site.css?v=202612011100">
 <script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -27,7 +27,6 @@
     <nav aria-label="Seções"><ul>
       <li><a href="#manifesto">Conceito</a></li>
       <li><a href="#colecao">Coleção</a></li>
-      <li><a href="#folhear">Folhear</a></li>
       <li><a href="#ra">Realidade aumentada</a></li>
       <li><a href="#animacoes">Animações</a></li>
       <li><a href="#impacto">Impacto</a></li>
@@ -95,28 +94,6 @@
   <div class="col-track" id="colTrack"></div>
 </section>
 
-<!-- FOLHEAR -->
-<section class="folhear" id="folhear">
-  <div class="wrap">
-    <div class="fol-head">
-      <div>
-        <p class="eyebrow"><span class="dot"></span> Por dentro</p>
-        <h2 class="sec-title">Folheie <em>Detetives do Dinheiro</em></h2>
-      </div>
-      <p class="sec-lead">Clique nas páginas, arraste ou use as setas do teclado. Ilustrações, diagramação e projeto gráfico em cada página dupla.</p>
-    </div>
-    <div class="fb-stage">
-      <div class="fb" id="flipbook" tabindex="0" aria-label="Livro folheável. Use as setas para virar as páginas."></div>
-    </div>
-    <div class="fb-ctrl">
-      <button type="button" class="arrow magnetic" id="fbPrev" aria-label="Página anterior">←</button>
-      <div class="fb-bar"><i id="fbBar"></i></div>
-      <span class="mono" id="fbNum">Capa</span>
-      <button type="button" class="arrow magnetic" id="fbNext" aria-label="Próxima página">→</button>
-    </div>
-  </div>
-</section>
-
 <!-- REALIDADE AUMENTADA -->
 <section class="ra" id="ra">
   <div class="wrap ra-in">
@@ -141,12 +118,6 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- UNIVERSO -->
-<section class="universo" id="universo" aria-label="Páginas ilustradas da coleção">
-  <div class="marquee" data-dir="1"><div class="mq-in" id="mq1"></div></div>
-  <div class="marquee" data-dir="-1"><div class="mq-in" id="mq2"></div></div>
 </section>
 
 <!-- ANIMAÇÕES -->
@@ -212,11 +183,9 @@
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox" hidden><button type="button" id="lbClose" aria-label="Fechar">×</button><img id="lbImg" alt=""></div>
-
 <script src="../vendor/gsap.min.js"></script>
 <script src="../vendor/ScrollTrigger.min.js"></script>
 <script src="../vendor/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=202612010800"></script>
+<script type="module" src="js/main.js?v=202612011100"></script>
 </body>
 </html>

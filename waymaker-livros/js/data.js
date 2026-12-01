@@ -49,8 +49,3 @@ export const LIVROS = [
     recursos: ['Realidade aumentada', 'Vídeos animados', 'Acessibilidade'],
   },
 ];
-
-// Folheador: páginas selecionadas de "Detetives do Dinheiro" (frente, verso) por folha.
-export const FOLHAS = [
-  [1, 6], [7, 10], [11, 12], [13, 14], [15, 16], [17, 22], [23, 24], [25, 26], [27, 28],
-];

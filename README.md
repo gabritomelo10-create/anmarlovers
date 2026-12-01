@@ -43,6 +43,6 @@ pela Indian Type Foundry e não está no repositório; a página usa Chakra Petc
 
 Página da campanha em `waymaker-livros/` (publicada em `/waymaker-livros/`): os seis livros que a BRITTO* GROUP desenvolveu
 para a Editora Way Maker. Estante 3D com as capas reais (Three.js), coleção em rolagem horizontal com livros 3D em CSS
-que giram para mostrar o verso, folheador de *Detetives do Dinheiro*, cena de realidade aumentada com animação no
-celular, faixas de páginas ilustradas, vídeos animados e metas de impacto. Capas e páginas foram renderizadas dos PDFs
+que giram para mostrar o verso, cena de realidade aumentada com animação no
+celular, vídeos animados e metas de impacto. Capas e páginas foram renderizadas dos PDFs
 de impressão; o logo da Way Maker foi vetorizado da página final do livro (`waymaker-livros/assets/waymaker.svg`).

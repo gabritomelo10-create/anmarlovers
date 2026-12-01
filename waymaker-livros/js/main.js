@@ -1,5 +1,5 @@
 // Interações da página da coleção Educação para a Vida (Way Maker × BRITTO* GROUP).
-import { LIVROS, FOLHAS } from './data.js';
+import { LIVROS } from './data.js';
 
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +35,7 @@ if (fine && !reduced) {
   addEventListener('pointermove', e => { p.x = e.clientX; p.y = e.clientY; gsap.set(dot, { x: p.x, y: p.y }); }, { passive: true });
   gsap.ticker.add(() => { r.x += (p.x - r.x) * .18; r.y += (p.y - r.y) * .18; gsap.set(ring, { x: r.x, y: r.y }); });
   document.addEventListener('pointerover', e => {
-    cur.classList.toggle('hover', !!e.target.closest('a, button, .tilt, .leaf, .mq-in img'));
+    cur.classList.toggle('hover', !!e.target.closest('a, button, .tilt'));
     cur.classList.toggle('drag', !!e.target.closest('canvas'));
   });
   document.addEventListener('pointerdown', () => {});
@@ -174,44 +174,6 @@ mm.add('(max-width: 900px)', () => {
   });
 });
 
-// ---------- FOLHEAR ----------
-const fb = $('#flipbook');
-const leaves = FOLHAS.map(([f, b], i) => {
-  const lf = el('div', 'leaf' + (i === 0 ? ' cover' : ''));
-  lf.innerHTML = `<div class="face front"><img src="assets/paginas/det-${pad(f)}.webp" alt="Página ${f}" loading="lazy" draggable="false"></div>
-    <div class="face back"><img src="assets/paginas/det-${pad(b)}.webp" alt="Página ${b}" loading="lazy" draggable="false"></div>`;
-  fb.appendChild(lf); return lf;
-});
-let page = 0; // folhas viradas
-function renderFb() {
-  const n = leaves.length;
-  leaves.forEach((lf, i) => {
-    const fl = i < page; lf.classList.toggle('flipped', fl);
-    lf.style.zIndex = fl ? i + 1 : n - i + 1;
-  });
-  fb.classList.toggle('closed', page === 0); fb.classList.toggle('end', page === n);
-  $('#fbBar').style.transform = `scaleX(${page / n})`;
-  $('#fbNum').textContent = page === 0 ? 'Capa' : page === n ? 'Fim' : `${FOLHAS[page - 1][1]}–${FOLHAS[page][0]}`;
-}
-function flip(d) {
-  const np = Math.max(0, Math.min(leaves.length, page + d)); if (np === page) return;
-  const lf = leaves[d > 0 ? page : page - 1];
-  lf.style.zIndex = 99; page = np;
-  requestAnimationFrame(() => { lf.classList.toggle('flipped', d > 0); setTimeout(renderFb, 1000); });
-  fb.classList.toggle('closed', page === 0); fb.classList.toggle('end', page === leaves.length);
-  $('#fbBar').style.transform = `scaleX(${page / leaves.length})`;
-  $('#fbNum').textContent = page === 0 ? 'Capa' : page === leaves.length ? 'Fim' : `${FOLHAS[page - 1][1]}–${FOLHAS[page][0]}`;
-}
-renderFb();
-leaves.forEach((lf, i) => lf.addEventListener('click', () => flip(i < page ? -1 : 1)));
-$('#fbPrev').onclick = () => flip(-1); $('#fbNext').onclick = () => flip(1);
-fb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { flip(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { flip(-1); e.preventDefault(); } });
-let sx = null;
-fb.addEventListener('pointerdown', e => sx = e.clientX);
-fb.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) flip(dx < 0 ? 1 : -1); });
-// dica de canto na capa
-if (!reduced) gsap.from('.fb-stage', { y: 80, rotateX: 18, opacity: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.fb-stage', start: 'top 85%' } });
-
 // ---------- REALIDADE AUMENTADA ----------
 const phone = $('#phone'), scene = $('#raScene');
 if (!reduced) {
@@ -234,33 +196,6 @@ const vio = new IntersectionObserver(es => es.forEach(en => {
 }), { threshold: .25 });
 $$('video').forEach(v => vio.observe(v));
 $$('.tilt').forEach(t => tilt(t));
-
-// ---------- UNIVERSO: faixas de páginas ----------
-const PGS = [6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 22, 23, 24, 25, 26, 27, 28];
-const half = Math.ceil(PGS.length / 2);
-[[$('#mq1'), PGS.slice(0, half)], [$('#mq2'), PGS.slice(half).concat(PGS.slice(0, 2))]].forEach(([row, list]) => {
-  const html = list.map(n => `<img src="assets/paginas/det-${pad(n)}.webp" alt="Página ${n} de Detetives do Dinheiro" loading="lazy">`).join('');
-  row.innerHTML = html + html;
-});
-const lb = $('#lightbox');
-$$('.mq-in img').forEach(img => img.addEventListener('click', () => { $('#lbImg').src = img.src; $('#lbImg').alt = img.alt; lb.hidden = false; }));
-$('#lbClose').onclick = () => lb.hidden = true;
-lb.addEventListener('click', e => { if (e.target === lb) lb.hidden = true; });
-addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
-if (!reduced) {
-  const rows = $$('.marquee').map(m => ({ el: $('.mq-in', m), dir: +m.dataset.dir, x: 0 }));
-  let vel = 0;
-  ScrollTrigger.create({ trigger: '#universo', start: 'top bottom', end: 'bottom top', onUpdate: s => vel = s.getVelocity() / 300 });
-  gsap.ticker.add((t, dt) => {
-    vel *= .92;
-    rows.forEach(r => {
-      const w = r.el.scrollWidth / 2; if (!w) return;
-      r.x -= r.dir * (0.6 + Math.abs(vel)) * dt / 16;
-      if (r.x <= -w) r.x += w; if (r.x > 0) r.x -= w;
-      r.el.style.transform = `translate3d(${r.x}px,0,0) skewX(${gsap.utils.clamp(-6, 6, -vel * r.dir)}deg)`;
-    });
-  });
-}
 
 // ---------- IMPACTO: contadores ----------
 $$('[data-count]').forEach(n => {
