@@ -38,3 +38,11 @@ logo no scroll, valores, cores, tipografia, laboratório de versões do logo, po
 
 Os logos foram vetorizados a partir dos PNGs oficiais (`allin-consultoria/js/allin-data.js`). A fonte Duplet é licenciada
 pela Indian Type Foundry e não está no repositório; a página usa Chakra Petch, Sora e Space Mono como equivalentes web.
+
+## Way Maker · Coleção Educação para a Vida
+
+Página da campanha em `waymaker-livros/` (publicada em `/waymaker-livros/`): os seis livros que a BRITTO* GROUP desenvolveu
+para a Editora Way Maker. Estante 3D com as capas reais (Three.js), coleção em rolagem horizontal com livros 3D em CSS
+que giram para mostrar o verso, folheador de *Detetives do Dinheiro*, cena de realidade aumentada com animação no
+celular, faixas de páginas ilustradas, vídeos animados e metas de impacto. Capas e páginas foram renderizadas dos PDFs
+de impressão; o logo da Way Maker foi vetorizado da página final do livro (`waymaker-livros/assets/waymaker.svg`).

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coleção Educação para a Vida</title>
+<meta name="description" content="Coleção de livros “Educação para a vida”, desenvolvida pela BRITTO* GROUP para a Editora Way Maker: seis títulos com realidade aumentada, QR Codes, vídeos animados e acessibilidade.">
+<meta name="theme-color" content="#140D0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/site.css?v=202612010800">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><i></i><b></b></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="#capa" aria-label="Início">
+      <span class="wm-logo" data-logo></span>
+      <span class="nav-x">×</span>
+      <span class="nav-britto">BRITTO<i>*</i></span>
+    </a>
+    <nav aria-label="Seções"><ul>
+      <li><a href="#manifesto">Conceito</a></li>
+      <li><a href="#colecao">Coleção</a></li>
+      <li><a href="#folhear">Folhear</a></li>
+      <li><a href="#ra">Realidade aumentada</a></li>
+      <li><a href="#animacoes">Animações</a></li>
+      <li><a href="#impacto">Impacto</a></li>
+      <li><a href="#creditos">Créditos</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+<!-- CAPA -->
+<section class="hero" id="capa">
+  <div class="hero-glow" aria-hidden="true"><i></i><b></b></div>
+  <canvas id="books3d" aria-label="Os seis livros da coleção em 3D. Arraste para girar ou toque em um livro."></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Editora Way Maker · Coleção</p>
+      <h1 class="hero-title"><span class="ln"><span>Educação</span></span><span class="ln"><span>para a <em>vida</em></span></span></h1>
+      <p class="hero-lead">Seis livros que viram experiência: realidade aumentada, QR Codes, vídeos animados e acessibilidade para formar crianças que aprendem fazendo.</p>
+      <a class="hero-credit magnetic" href="#creditos" aria-label="Coleção desenvolvida pela BRITTO* GROUP">
+        <span class="hero-credit-label">Desenvolvido por</span>
+        <span class="hero-credit-logo"><span class="britto-word">BRITTO<i>*</i></span><span class="britto-group">GROUP</span></span>
+        <span class="hero-credit-for">para a <span class="wm-logo sm" data-logo></span></span>
+      </a>
+    </div>
+    <div class="hero-now" aria-live="polite">
+      <span class="mono" id="heroN">01 / 06</span>
+      <strong id="heroT">Carol, já escovou os dentes?</strong>
+      <span id="heroTema">Saúde bucal</span>
+    </div>
+  </div>
+  <div class="hero-pick wrap" id="heroPick" role="tablist" aria-label="Escolher livro"></div>
+  <div class="hero-arrows">
+    <button type="button" class="arrow magnetic" id="prevBook" aria-label="Livro anterior">←</button>
+    <button type="button" class="arrow magnetic" id="nextBook" aria-label="Próximo livro">→</button>
+  </div>
+  <p class="hint mono" aria-hidden="true">Arraste os livros</p>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="float-pages" aria-hidden="true">
+    <img src="assets/paginas/det-12.webp" alt="" class="fp fp1" loading="lazy">
+    <img src="assets/paginas/det-23.webp" alt="" class="fp fp2" loading="lazy">
+    <img src="assets/paginas/det-07.webp" alt="" class="fp fp3" loading="lazy">
+    <img src="assets/paginas/det-16.webp" alt="" class="fp fp4" loading="lazy">
+  </div>
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span> Conceito</p>
+    <h2 class="big-words" id="bigWords">Não é um livro. É uma plataforma de aprendizado que a criança lê, assiste, escuta, aponta o celular e leva para casa.</h2>
+    <div class="pillars">
+      <article class="pillar"><span class="mono">01</span><h3>Livro físico + digital</h3><p>Narrativa ilustrada, colorida e feita para a rotina real das crianças do 1º ao 5º ano.</p></article>
+      <article class="pillar"><span class="mono">02</span><h3>Tecnologia que aproxima</h3><p>Realidade aumentada, QR Codes e vídeos animados transformam a leitura em participação.</p></article>
+      <article class="pillar"><span class="mono">03</span><h3>Ninguém fica para trás</h3><p>Ensino multissensorial pensado também para crianças com TEA, TDAH e dislexia.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- COLEÇÃO -->
+<section class="colecao" id="colecao">
+  <div class="col-head wrap">
+    <p class="eyebrow"><span class="dot"></span> A coleção</p>
+    <h2 class="sec-title">Seis temas para a vida inteira</h2>
+    <p class="sec-lead">Passe o mouse no livro para girá-lo e clique para ver o verso.</p>
+  </div>
+  <div class="col-track" id="colTrack"></div>
+</section>
+
+<!-- FOLHEAR -->
+<section class="folhear" id="folhear">
+  <div class="wrap">
+    <div class="fol-head">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Por dentro</p>
+        <h2 class="sec-title">Folheie <em>Detetives do Dinheiro</em></h2>
+      </div>
+      <p class="sec-lead">Clique nas páginas, arraste ou use as setas do teclado. Ilustrações, diagramação e projeto gráfico em cada página dupla.</p>
+    </div>
+    <div class="fb-stage">
+      <div class="fb" id="flipbook" tabindex="0" aria-label="Livro folheável. Use as setas para virar as páginas."></div>
+    </div>
+    <div class="fb-ctrl">
+      <button type="button" class="arrow magnetic" id="fbPrev" aria-label="Página anterior">←</button>
+      <div class="fb-bar"><i id="fbBar"></i></div>
+      <span class="mono" id="fbNum">Capa</span>
+      <button type="button" class="arrow magnetic" id="fbNext" aria-label="Próxima página">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- REALIDADE AUMENTADA -->
+<section class="ra" id="ra">
+  <div class="wrap ra-in">
+    <div class="ra-copy">
+      <p class="eyebrow"><span class="dot"></span> Diferencial</p>
+      <h2 class="sec-title">A criança passa de espectadora a <em>participante</em></h2>
+      <p class="sec-lead">Aponte o celular para a página e a história ganha movimento. Realidade aumentada e QR Codes abrem animações, vídeos e material expandido sem sair do livro.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Encontre o QR Code na página</span></li>
+        <li><b>2</b><span>Aponte a câmera do celular</span></li>
+        <li><b>3</b><span>Assista e aprenda com a animação</span></li>
+      </ol>
+    </div>
+    <div class="ra-scene" id="raScene">
+      <div class="ra-table"><img src="assets/capas/escola-aberta.webp" alt="Livro Uma escola para todos aberto sobre a mesa" loading="lazy"></div>
+      <div class="ra-beam" aria-hidden="true"></div>
+      <div class="phone" id="phone">
+        <div class="phone-screen">
+          <video src="assets/video/anim-escola-01.mp4" poster="assets/video/anim-escola-01.webp" muted loop playsinline preload="none" aria-label="Animação do livro Uma escola para todos"></video>
+          <span class="phone-tag mono">● RA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSO -->
+<section class="universo" id="universo" aria-label="Páginas ilustradas da coleção">
+  <div class="marquee" data-dir="1"><div class="mq-in" id="mq1"></div></div>
+  <div class="marquee" data-dir="-1"><div class="mq-in" id="mq2"></div></div>
+</section>
+
+<!-- ANIMAÇÕES -->
+<section class="animacoes" id="animacoes">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span> Material expandido</p>
+    <h2 class="sec-title">As ilustrações ganham <em>vida</em></h2>
+    <div class="vids">
+      <figure class="vid tilt">
+        <video src="assets/video/anim-escola-01.mp4" poster="assets/video/anim-escola-01.webp" muted loop playsinline preload="none"></video>
+        <figcaption><span class="mono">05</span> Uma escola para todos! · Vídeo animado</figcaption>
+      </figure>
+      <figure class="vid tilt">
+        <video src="assets/video/anim-planeta-1.mp4" poster="assets/video/anim-planeta-1.webp" muted loop playsinline preload="none"></video>
+        <figcaption><span class="mono">06</span> Quem cuida do planeta? · Vídeo animado</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section class="impacto" id="impacto">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span> Cada título é um projeto</p>
+    <h2 class="sec-title">Do livro para a <em>sala de aula</em></h2>
+    <p class="sec-lead">Execução em escolas públicas do Amazonas, de Manaus ao interior. Metas de cada projeto:</p>
+    <div class="nums">
+      <div class="num"><strong data-count="6000" data-prefix="+">0</strong><span>crianças</span></div>
+      <div class="num"><strong data-count="30">0</strong><span>escolas públicas</span></div>
+      <div class="num"><strong data-count="600" data-prefix="+">0</strong><span>educadores</span></div>
+      <div class="num"><strong data-count="26000" data-prefix="+">0</strong><span>pessoas impactadas</span></div>
+    </div>
+    <div class="days">
+      <article class="day tilt"><span class="mono">Dia 1</span><h3>Experiência</h3><p>Os alunos vivem o livro: leitura, realidade aumentada, vídeos e atividades em sala.</p></article>
+      <article class="day tilt"><span class="mono">Dia 2</span><h3>Formação</h3><p>Educadores recebem formação para continuar o trabalho com o material ao longo do ano.</p></article>
+      <article class="day tilt"><span class="mono">24 meses</span><h3>Acompanhamento</h3><p>Equipe Way Maker em campo, experiência padronizada e relatórios completos de prestação de contas.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- CRÉDITOS -->
+<footer class="footer" id="creditos">
+  <div class="foot-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span> Créditos</p>
+    <h2 class="foot-title">Uma coleção desenvolvida pela</h2>
+    <a class="foot-britto magnetic" href="#capa" aria-label="BRITTO* GROUP"><span class="britto-word">BRITTO<i>*</i></span><span class="britto-group">GROUP</span></a>
+    <p class="foot-for">para a <span class="wm-logo lg" data-logo></span></p>
+    <p class="mono cred-h">Ficha técnica · Detetives do Dinheiro</p>
+    <dl class="credits">
+      <div><dt>Coleção</dt><dd>Educação para a vida · 6 títulos</dd></div>
+      <div><dt>Editora</dt><dd>Way Maker</dd></div>
+      <div><dt>Autor</dt><dd>Felipe Carvalho</dd></div>
+      <div><dt>Ilustrações</dt><dd>Jota Encarnação</dd></div>
+      <div><dt>Orientação pedagógica e diagramação</dt><dd>Gabriel de Brito Melo · Lucas Antônio Pinho de Souza</dd></div>
+      <div><dt>Desenvolvimento</dt><dd>BRITTO* GROUP</dd></div>
+    </dl>
+    <div class="foot-base">
+      <span class="mono">© 2026 Way Maker · Todos os direitos reservados</span>
+      <a class="mono" href="../">Outros projetos BRITTO*</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden><button type="button" id="lbClose" aria-label="Fechar">×</button><img id="lbImg" alt=""></div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=202612010800"></script>
+</body>
+</html>
