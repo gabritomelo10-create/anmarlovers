@@ -29,3 +29,12 @@ Cores em rolagem horizontal · Tipografia cinética e visualizador de glifos · 
 - `assets/mockups/`: fotos de mockup do kit; `lista.json` diz quais arquivos a galeria mostra
 
 O site usa módulos ES, então precisa ser servido por HTTP (GitHub Pages ou `npx serve .`), não aberto como arquivo.
+
+## ALL IN Consultoria
+
+Brandbook interativo em `allin-consultoria/` (publicado em `/allin-consultoria/`), no mesmo padrão: ícone 3D, construção do
+logo no scroll, valores, cores, tipografia, laboratório de versões do logo, posicionamento, metodologia 360°, estúdio 3D
+(copo, cartão, crachá, kit e ícone) e galeria com as 15 aplicações do guia. Usa os scripts de `vendor/`.
+
+Os logos foram vetorizados a partir dos PNGs oficiais (`allin-consultoria/js/allin-data.js`). A fonte Duplet é licenciada
+pela Indian Type Foundry e não está no repositório; a página usa Chakra Petch, Sora e Space Mono como equivalentes web.

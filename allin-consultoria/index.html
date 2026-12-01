@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALL IN Consultoria Brandbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Apresentação interativa da marca ALL IN Consultoria: conceito, construção do logo, valores, cores, tipografia, posicionamento, estúdio 3D e aplicações.">
+<meta name="theme-color" content="#0B0C0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500&family=Sora:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><i></i><b></b></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="#capa" aria-label="ALL IN Consultoria, início" data-mark="LOGO_ULTRA"></a>
+    <nav aria-label="Capítulos"><ul>
+      <li><a href="#essencia">Essência</a></li>
+      <li><a href="#conceito">Conceito</a></li>
+      <li><a href="#valores">Valores</a></li>
+      <li><a href="#cores">Cores</a></li>
+      <li><a href="#tipografia">Tipografia</a></li>
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#posicionamento">Posicionamento</a></li>
+      <li><a href="#estudio">Estúdio 3D</a></li>
+      <li><a href="#aplicacoes">Aplicações</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<!-- CAPA -->
+<section class="hero" id="capa">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <canvas class="hero-canvas" id="heroCanvas" aria-label="Ícone ALL IN em 3D. Arraste para girar."></canvas>
+  <div class="wrap hero-in">
+    <p class="mono hero-kicker"><span>Brandbook</span><span>Método, ritmo &amp; direção</span></p>
+    <h1 class="hero-title" data-split>Guiar<br>resultados<br><em>para a liberdade.</em></h1>
+    <p class="hero-sub">A consultoria de crescimento e gestão estratégica para empresários que querem sair do operacional, estruturar a empresa e crescer com liberdade.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid magnetic" href="#conceito">Ver a marca nascer</a>
+      <a class="btn magnetic" href="#estudio">Abrir o estúdio 3D</a>
+    </div>
+    <a class="hero-credit magnetic" href="#capa" aria-label="Marca criada por BRITTO* GROUP">
+      <span class="hero-credit-label">Uma marca criada por</span>
+      <span class="hero-credit-logo"><span class="britto-word">BRITTO<i>*</i></span><span class="britto-group">GROUP</span></span>
+    </a>
+  </div>
+  <div class="hero-foot wrap mono"><span>Arraste o ícone</span><span class="scroll-cue" aria-hidden="true"><i></i></span><span>allinconsultoria.com.br</span></div>
+</section>
+
+<!-- ESSÊNCIA -->
+<section class="essence" id="essencia">
+  <div class="wrap">
+    <p class="kicker">Sobre a marca</p>
+    <p class="essence-text" data-words>A ALL IN une inteligência de gestão, estratégia comercial e mentalidade de alta performance para transformar negócios em organismos vivos, lucrativos e autônomos.</p>
+    <div class="circle-wrap">
+      <div class="golden" id="golden" role="tablist" aria-label="Por quê, como e o quê">
+        <button class="ring ring-3" role="tab" aria-selected="false" data-i="2"><span>O quê</span></button>
+        <button class="ring ring-2" role="tab" aria-selected="false" data-i="1"><span>Como</span></button>
+        <button class="ring ring-1" role="tab" aria-selected="true" data-i="0"><span>Por quê</span></button>
+      </div>
+      <div class="golden-text" id="goldenText" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEITO / CONSTRUÇÃO -->
+<section class="build" id="conceito">
+  <div class="build-pin">
+    <div class="wrap build-in">
+      <div class="build-copy">
+        <p class="kicker">O conceito</p>
+        <ol class="build-steps" id="buildSteps">
+          <li class="on"><span>01</span><h3>Letra C</h3><p>Consultoria e ciclo. O C abraça o conjunto e indica imersão total no negócio. O traço contínuo sugere ciclo e visão sistêmica.</p></li>
+          <li><span>02</span><h3>Linhas retas</h3><p>Método e tecnologia. Os cortes e as retas comunicam precisão, disciplina e caráter tech: processos, métricas e execução previsível.</p></li>
+          <li><span>03</span><h3>Seta</h3><p>Direção e avanço. A seta aponta para o núcleo da empresa: a imersão 360° vira direção clara, foco e resultado.</p></li>
+          <li><span>04</span><h3>Assinatura</h3><p>ALL iN dentro da moldura e CONSULTORIA em caixa alta espaçada, ao lado do ícone.</p></li>
+          <li><span>05</span><h3>Cor</h3><p>Laranja, preto e gelo. Sempre as versões oficiais, sem mudar cor, direção ou proporção.</p></li>
+        </ol>
+      </div>
+      <div class="build-stage" id="buildStage">
+        <div class="build-beams" aria-hidden="true"></div>
+        <div class="build-logo" id="buildLogo"></div>
+      </div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="buildBar"></i></div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="values" id="valores">
+  <div class="wrap">
+    <p class="kicker">Valores</p>
+    <h2 class="h2">Cinco crenças que movem a marca.</h2>
+    <div class="vals" id="vals"></div>
+  </div>
+</section>
+
+<!-- PROMESSA -->
+<section class="promise" id="promessa">
+  <div class="promise-beams" aria-hidden="true"></div>
+  <div class="wrap promise-in">
+    <p class="kicker">Promessa</p>
+    <p class="promise-big">Crescer com <span class="rotator" id="rotator"><span>autonomia.</span><span>lucratividade.</span><span>consistência.</span></span></p>
+    <p class="lead">A ALL IN não entrega só crescimento financeiro. Conduz empresas a um estado de liberdade estratégica, onde o dono deixa de ser refém da operação e passa a liderar com visão, estrutura e prosperidade.</p>
+  </div>
+</section>
+
+<!-- CORES -->
+<section class="colors" id="cores">
+  <div class="colors-pin">
+    <div class="wrap colors-head">
+      <p class="kicker">Cores</p>
+      <h2 class="h2">Energia laranja sobre base preta.</h2>
+      <p class="muted">Toque em uma cor para copiar o HEX.</p>
+    </div>
+    <div class="colors-track" id="colorsTrack"></div>
+  </div>
+</section>
+
+<!-- TIPOGRAFIA -->
+<section class="type" id="tipografia">
+  <div class="wrap">
+    <p class="kicker">Tipografia</p>
+    <div class="kinetic" id="kinetic" aria-label="All in">ALL IN</div>
+    <div class="type-grid">
+      <article class="type-card tilt">
+        <p class="mono small">Principal · destaque</p>
+        <h3 class="disp">MONOTALIC</h3>
+        <p class="type-aa disp">Aa</p>
+        <p class="muted">Títulos curtos e chamadas, em caixa alta.</p>
+      </article>
+      <article class="type-card tilt">
+        <p class="mono small">Secundária · texto</p>
+        <h3>Duplet</h3>
+        <p class="type-aa">Aa</p>
+        <p class="muted">Textos, legendas e apresentações. Indian Type Foundry.</p>
+      </article>
+      <article class="type-card type-note tilt">
+        <p class="mono small">Nesta página</p>
+        <p>As fontes oficiais são licenciadas. Aqui usamos Chakra Petch, Sora e Space Mono, do Google Fonts, como equivalentes para a web.</p>
+      </article>
+    </div>
+    <div class="type-samples">
+      <p class="disp sample-1">ALL IN NA SUA GESTÃO</p>
+      <p class="sample-2">Crescimento tem método, ritmo e direção.</p>
+      <p class="mono sample-3">SUA SOLUÇÃO, TODA AQUI · ALL IN NO SEU RESULTADO</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO -->
+<section class="logos" id="logo">
+  <div class="wrap">
+    <p class="kicker">Logo</p>
+    <h2 class="h2">Versões oficiais.</h2>
+    <div class="logo-lab">
+      <div class="logo-stage" id="logoStage"><div class="logo-holder" id="logoHolder"></div></div>
+      <div class="logo-ctl">
+        <div class="ctl"><span class="mono small">Versão</span><div class="chips" id="verChips"></div></div>
+        <div class="ctl"><span class="mono small">Fundo</span><div class="chips" id="bgChips"></div></div>
+      </div>
+    </div>
+    <h3 class="sub-h">Usos incorretos</h3>
+    <div class="wrong" id="wrong"></div>
+  </div>
+</section>
+
+<!-- POSICIONAMENTO -->
+<section class="position" id="posicionamento">
+  <div class="wrap">
+    <p class="kicker">Posicionamento</p>
+    <h2 class="h2">Entre o estratégico e o prático.</h2>
+    <p class="lead">Consultoria estratégica 360° de alta performance, com foco em resultados mensuráveis e metodologias orientadas por dados e tecnologia. Disciplina, inovação e energia humana, longe das consultorias frias e excessivamente corporativas.</p>
+    <div class="pos-grid">
+      <div class="map-card">
+        <div class="seg" id="mapSeg"><button aria-pressed="true" data-m="0">Abordagem</button><button aria-pressed="false" data-m="1">Ticket e escopo</button></div>
+        <div class="map" id="map" aria-live="polite">
+          <span class="ax ax-t"></span><span class="ax ax-b"></span><span class="ax ax-l"></span><span class="ax ax-r"></span>
+          <span class="dot" id="mapDot"><b>ALL IN</b></span>
+        </div>
+      </div>
+      <div class="ring360">
+        <svg viewBox="0 0 400 400" id="ring" aria-label="Metodologia 360°"></svg>
+        <div class="ring-info" id="ringInfo" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="atr" id="atr"></div>
+    <div class="aud">
+      <article class="aud-card tilt"><p class="mono small">Público-alvo</p><h3>Empresários &amp; empreendedores</h3>
+        <ul><li>Operação consolidada, mas resultados estagnados</li><li>Buscam crescimento lucrativo e previsível</li><li>Querem organizar financeiro, comercial e RH sem perder agilidade</li><li>Precisam de clareza estratégica, dados e autonomia</li><li>Desejam sair do operacional e liderar o crescimento</li></ul></article>
+      <article class="aud-card tilt"><p class="mono small">Perfil ideal</p><h3>Empresas em expansão</h3>
+        <ul><li>Faturamento entre R$ 1 milhão e R$ 20 milhões por ano</li><li>Geralmente familiares ou em expansão</li><li>Buscam profissionalizar a gestão e virar referência no mercado</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ESTÚDIO 3D -->
+<section class="studio" id="estudio">
+  <div class="wrap studio-in">
+    <div class="studio-copy">
+      <p class="kicker">Estúdio 3D</p>
+      <h2 class="h2">As aplicações em volume.</h2>
+      <p class="lead">Peças do guia montadas em 3D com o logo oficial. Arraste para girar. Clique no cartão ou no kit.</p>
+      <div class="studio-tabs" id="objTabs" role="tablist" aria-label="Peça">
+        <button role="tab" aria-selected="true" data-obj="copo">Copo</button>
+        <button role="tab" aria-selected="false" data-obj="cartao">Cartão</button>
+        <button role="tab" aria-selected="false" data-obj="cracha">Crachá</button>
+        <button role="tab" aria-selected="false" data-obj="kit">Kit</button>
+        <button role="tab" aria-selected="false" data-obj="icone">Ícone</button>
+      </div>
+      <div class="studio-cw" id="cwTabs" aria-label="Acabamento">
+        <button aria-pressed="true" data-cw="preto" style="--c:#0B0C0D">Preto</button>
+        <button aria-pressed="false" data-cw="laranja" style="--c:#ED5500">Laranja</button>
+        <button aria-pressed="false" data-cw="gelo" style="--c:#F2F2F2">Gelo</button>
+      </div>
+      <dl class="studio-info"><div><dt>Peça</dt><dd id="stTitle">Copo</dd></div><div><dt>Formato</dt><dd id="stSize"></dd></div></dl>
+      <p class="muted" id="stNote"></p>
+    </div>
+    <div class="studio-view"><canvas id="studioCanvas" aria-label="Mockup 3D interativo"></canvas><span class="studio-hint mono">Arraste para girar</span></div>
+  </div>
+</section>
+
+<!-- APLICAÇÕES -->
+<section class="shots" id="aplicacoes">
+  <div class="shots-pin">
+    <div class="wrap shots-head">
+      <p class="kicker">Aplicações</p>
+      <h2 class="h2">A marca em uso.</h2>
+      <p class="muted"><span id="shotsCount">00</span> cenas · toque para ampliar</p>
+    </div>
+    <div class="shots-track" id="shotsTrack"></div>
+    <div class="bar" aria-hidden="true"><i id="shotsBar"></i></div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder" id="founder">
+  <div class="wrap founder-in">
+    <p class="kicker">O founder</p>
+    <blockquote class="founder-q" data-words>“Quem não está crescendo, está morrendo.”</blockquote>
+    <p class="founder-n">Ícaro Gaspar</p>
+    <div class="founder-grid">
+      <div><p class="mono small">Essência</p><p>Transforma pressão em privilégio, disciplina em liberdade e crescimento em missão coletiva.</p></div>
+      <div><p class="mono small">Arquétipo</p><p>O Rebelde: desafia o status quo das consultorias tradicionais e inspira novas formas de liderar e crescer.</p></div>
+      <div><p class="mono small">Diferencial</p><p>Alta performance sem perder propósito, liberdade e humanidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-beams" aria-hidden="true"></div>
+  <div class="wrap footer-in">
+    <div class="footer-logo" data-mark="LOGO_H"></div>
+    <p class="footer-big">Estamos <em>ALL IN</em> no seu resultado.</p>
+    <a class="footer-credit magnetic" href="#capa" aria-label="Marca criada por BRITTO* GROUP">
+      <span class="hero-credit-label">Marca criada por</span>
+      <span class="hero-credit-logo"><span class="britto-word">BRITTO<i>*</i></span><span class="britto-group">GROUP</span></span>
+    </a>
+    <div class="footer-row mono">
+      <span>Guia de marca ALL IN Consultoria</span>
+      <span>Chakra Petch, Sora e Space Mono · SIL Open Font License</span>
+      <a href="../">Ver também: AnMar Lovers</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden><button type="button" id="lbClose" aria-label="Fechar">×</button><img id="lbImg" alt=""><p id="lbCap" class="mono"></p></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
