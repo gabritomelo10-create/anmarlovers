@@ -335,10 +335,37 @@ if (!reduced) {
   ScrollTrigger.refresh();
 })();
 
-// ---------- founder e rodapé ----------
-if (!reduced) {
-  gsap.from('.founder-grid > div', { y: 50, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.founder-grid', start: 'top 90%' } });
-  gsap.from($$('.footer-logo g'), { opacity: 0, y: 60, duration: 1.2, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.footer', start: 'top 75%' } });
-}
+// ---------- founders ----------
+(function founders() {
+  const F = [
+    { id: 'icaro', name: 'Ícaro<br>Gaspar', role: 'CEO & Founder',
+      bio: 'Empresário, mentor e CEO do ALL IN Hub, com soluções em consultoria, treinamentos, eventos corporativos e mentoria. Sua missão é impactar o mundo potencializando pessoas e negócios.',
+      stats: [['23+', 'anos empreendendo'], ['R$ 2 bi+', 'em vendas lideradas']],
+      list: ['Sócio de Flávio Augusto, Joel Jota e Caio Carneiro na Mentoring League Society', 'Mentor do ALL IN Club', 'Coautor do livro Empreender Nunca Foi Sorte', 'Gestão Comercial, MBA em Finanças Corporativas, M&A e Private Equity'] },
+    { id: 'luis', name: 'Luís<br>Cunha', role: 'COO & Founder',
+      bio: 'Referência em gestão, crescimento e alta performance. De analista a gerente nacional de contratos aos 26 anos, liderou projetos para Petrobras, Ipiranga, CSN e Kinross.',
+      stats: [['100+', 'projetos liderados'], ['75%+', 'taxa de sucesso'], ['45%', 'crescimento médio dos clientes']],
+      list: ['Mentor da Mentoring League Society', 'Coautor, com Joel Jota, do best-seller Influência', 'Diretor no Grupo Mudadores de Rua', 'Administração e Comércio Exterior (PUC-MG), pós em Negócios, Finanças e Gestão Estratégica (IPOG, FGV)'] },
+    { id: 'roberta', name: 'Roberta<br>Gaspar', role: 'CX & Founder',
+      bio: 'Traz a experiência do cliente como estratégia de crescimento: constrói jornadas que aumentam a percepção de valor, a retenção e a recorrência.',
+      stats: [],
+      list: ['Mentora da ALL IN', 'Sócia da Mentoring League Society, ao lado de Joel Jota, Flávio Augusto e Caio Carneiro', 'Experiência do cliente e cultura organizacional'] }
+  ];
+  const box = $('#founders-list');
+  F.forEach((f, i) => {
+    const b = document.createElement('article'); b.className = 'fd' + (i === 0 ? ' on' : ''); b.tabIndex = 0;
+    b.innerHTML = `<div class="fd-photo"><img src="assets/founders/${f.id}.webp" alt="${f.name.replace('<br>', ' ')}" loading="lazy"></div>
+      <div class="fd-head"><span class="fd-name">${f.name}</span><span class="fd-role">${f.role}</span></div>
+      <div class="fd-body"><p>${f.bio}</p>${f.stats.length ? `<div class="fd-stats">${f.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>` : ''}<ul>${f.list.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+    const act = () => { $$('.fd', box).forEach(x => x.classList.toggle('on', x === b)); };
+    b.addEventListener('pointerenter', () => fine && act()); b.addEventListener('click', act); b.addEventListener('focus', act);
+    box.appendChild(b);
+  });
+  if (reduced) return;
+  gsap.from('.fd', { y: 90, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: box, start: 'top 85%' } });
+})();
+
+// ---------- rodapé ----------
+if (!reduced) gsap.from($$('.footer-logo g'), { opacity: 0, y: 60, duration: 1.2, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.footer', start: 'top 75%' } });
 addEventListener('load', () => ScrollTrigger.refresh());
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
