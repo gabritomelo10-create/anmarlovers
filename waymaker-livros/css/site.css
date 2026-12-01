@@ -222,11 +222,12 @@ em { font-style: normal; color: var(--laranja); }
 .ra-table { position: absolute; left: -4%; right: -4%; bottom: 0; transform: rotateX(58deg) rotateZ(-10deg); transform-origin: 50% 100%; }
 .ra-table img { width: 100%; border-radius: 6px; box-shadow: 0 60px 80px rgba(0,0,0,.6); }
 .ra-beam { position: absolute; left: 50%; top: 38%; width: 60%; height: 55%; transform: translateX(-50%); background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(57,198,244,.35) 20deg, rgba(243,146,31,.25) 40deg, transparent 60deg); filter: blur(18px); mix-blend-mode: screen; pointer-events: none; }
-.phone { position: absolute; left: 50%; top: 2%; width: clamp(170px, 17vw, 240px); aspect-ratio: 9 / 19; margin-left: calc(clamp(170px, 17vw, 240px) / -2); border-radius: 34px; padding: 10px; background: linear-gradient(145deg, #3a2a22, #0d0907); box-shadow: 0 50px 80px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(255,243,222,.2); transform-style: preserve-3d; }
-.phone-screen { position: relative; width: 100%; height: 100%; border-radius: 26px; overflow: hidden; background: #000; }
+.phone { --pw: clamp(300px, 34vw, 480px); position: absolute; left: 50%; top: 4%; width: var(--pw); margin-left: calc(var(--pw) / -2); border-radius: 30px; padding: 10px 22px; background: linear-gradient(145deg, #3a2a22, #0d0907); box-shadow: 0 50px 80px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(255,243,222,.2); transform-style: preserve-3d; }
+.phone::before { content: ""; position: absolute; left: 8px; top: 50%; width: 5px; height: 34px; margin-top: -17px; border-radius: 4px; background: rgba(255,243,222,.12); }
+.phone-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
 .phone-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.phone-tag { position: absolute; left: 10px; top: 12px; padding: .2rem .5rem; border-radius: 99px; background: rgba(0,0,0,.55); color: #ff6b5a; font-size: .6rem; }
-@media (max-width: 800px) { .ra-in { grid-template-columns: 1fr; } .ra-scene { height: 470px; } .phone { width: 170px; margin-left: -85px; } }
+.phone-tag { position: absolute; left: 10px; top: 10px; padding: .2rem .5rem; border-radius: 99px; background: rgba(0,0,0,.55); color: #ff6b5a; font-size: .6rem; }
+@media (max-width: 800px) { .ra-in { grid-template-columns: 1fr; } .ra-scene { height: 340px; } .phone { --pw: min(88vw, 340px); top: 2%; padding: 8px 16px; border-radius: 24px; } .ra-beam { top: 30%; } }
 
 /* UNIVERSO */
 .universo { padding: 3rem 0; overflow: hidden; display: grid; gap: 1rem; background: var(--bg2); }
